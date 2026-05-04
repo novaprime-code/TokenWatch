@@ -1,0 +1,35 @@
+{
+  "name": "llm-token-tracker",
+  "version": "1.0.0",
+  "description": "Browser extension to track LLM token usage and costs",
+  "private": true,
+  "scripts": {
+    "dev":          "webpack --config webpack.config.js --watch --mode development",
+    "build":        "webpack --config webpack.config.js --mode production",
+    "build:firefox":"cross-env BROWSER=firefox webpack --config webpack.config.js --mode production",
+    "clean":        "rimraf dist/",
+    "lint":         "eslint src/**/*.js",
+    // Copies the right manifest into dist/ after webpack finishes
+    "postbuild":         "node scripts/postbuild.js chrome",
+    "postbuild:firefox": "node scripts/postbuild.js firefox"
+  },
+  "devDependencies": {
+    // Bundler
+    "webpack":             "^5.91.0",
+    "webpack-cli":         "^5.1.4",
+    "copy-webpack-plugin": "^12.0.2",
+
+    // Cross-browser polyfill — wraps chrome.* APIs in a Promise-based
+    // browser.* namespace identical to Firefox's built-in namespace.
+    // Import it at the top of any file that uses extension APIs.
+    "webextension-polyfill": "^0.10.0",
+
+    // Utilities
+    "cross-env": "^7.0.3",
+    "rimraf":    "^5.0.5",
+    "eslint":    "^8.57.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
